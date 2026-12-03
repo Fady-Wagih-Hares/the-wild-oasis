@@ -10,7 +10,7 @@ export function useOutSideClick(handler, listenCapturing = true) {
       function handleClickOutSideModal(e) {
         // using the selecting element here with useRef hook
         if (ref.current && !ref.current.contains(e.target)) {
-          console.log("Click OutSide");
+          // console.log("Click OutSide");
           handler();
         }
       }

@@ -36,8 +36,8 @@ const GlobalStyles = createGlobalStyle`:root {
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-md: 0px 0.6rem 2.4rem rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 2.4rem 3.2rem rgba(0, 0, 0, 0.12)
-  
+  --shadow-lg: 0 2.4rem 3.2rem rgba(0, 0, 0, 0.12);
+
   --image-grayscale: 0;
   --image-opacity: 100%;
   
@@ -153,6 +153,17 @@ textarea:focus,
 select:focus {
   outline: 2px solid var(--color-brand-600);
   outline-offset: -1px;
+}
+
+/* Keep browser-autofilled inputs matching the active light/dark theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-grey-0) inset !important;
+  -webkit-text-fill-color: var(--color-grey-700) !important;
+  caret-color: var(--color-grey-700);
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 /* Parent selector, finally 😃 */

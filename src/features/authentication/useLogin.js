@@ -17,7 +17,12 @@ export function useLogin() {
     },
     onError: (error) => {
       console.error("Error", error);
-      toast.error("Provided Email Or Password Are Incorrect");
+      const isConfirmationError = /not confirmed/i.test(error?.message);
+      toast.error(
+        isConfirmationError
+          ? error.message
+          : "Provided Email Or Password Are Incorrect",
+      );
     },
   });
 

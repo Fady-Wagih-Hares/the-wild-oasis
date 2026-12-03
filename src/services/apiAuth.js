@@ -1,6 +1,8 @@
 import { supabase } from "./supabase";
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 export async function signUp({ fullName, email, password }) {
+  const { data: existingSession } = await supabase.auth.getSession();
+
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
@@ -13,12 +15,32 @@ export async function signUp({ fullName, email, password }) {
   });
 
   if (error) {
-    console.log(error);
+    if (error.status === 429 || /rate limit/i.test(error.message)) {
+      const rateLimitError = new Error(
+        "Email rate limit exceeded. Wait a few minutes, or disable 'Confirm email' in Supabase Dashboard → Authentication → Providers → Email.",
+      );
+      rateLimitError.status = 429;
+      throw rateLimitError;
+    }
+
     throw new Error(
       error.message || "SignUp Failed Please Check Your Email Or Password!",
     );
   }
-  return data;
+
+  if (data?.user?.identities?.length === 0) {
+    throw new Error("This email is already registered. Please log in instead.");
+  }
+
+  const needsEmailConfirmation = !data?.session;
+
+  // If public signup auto-created a session (when 'Confirm email' is disabled),
+  // clear it so the user logs in explicitly on the /login screen.
+  if (!existingSession?.session && data?.session) {
+    await supabase.auth.signOut();
+  }
+
+  return { ...data, needsEmailConfirmation };
 }
 
 export async function login({ email, password }) {
@@ -28,7 +50,11 @@ export async function login({ email, password }) {
   });
 
   if (error) {
-    console.log(error);
+    if (/email not confirmed/i.test(error.message)) {
+      throw new Error(
+        "Email not confirmed yet. Please check your inbox for the verification link.",
+      );
+    }
     throw new Error(
       error.message || "Login Failed Please Check Your Name Or Password!",
     );

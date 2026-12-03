@@ -38,6 +38,7 @@ const Users = lazy(() => import("./pages/Users"));
 const Settings = lazy(() => import("./pages/Settings"));
 const Account = lazy(() => import("./pages/Account"));
 const Login = lazy(() => import("./pages/Login"));
+const SignUp = lazy(() => import("./pages/SignUp"));
 const PageNotFound = lazy(() => import("./pages/PageNotFound"));
 const App = () => {
   // make routes with a declarative way
@@ -66,10 +67,9 @@ const App = () => {
                   <Route path="Account" element={<Account />} />
                   <Route path="cabins" element={<Cabins />} />
                   <Route path="settings" element={<Settings />} />
-
                   <Route path="users" element={<Users />} />
                 </Route>
-
+                <Route path="signup" element={<SignUp />} />
                 <Route path="login" element={<Login />} />
                 <Route path="*" element={<PageNotFound />} />
               </Routes>

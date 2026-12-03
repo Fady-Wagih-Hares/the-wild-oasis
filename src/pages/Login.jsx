@@ -8,7 +8,7 @@ const LoginLayout = styled.main`
   min-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 48rem);
-  align-content: center;
+  align-content: safe center;
   justify-content: center;
   gap: 3.2rem;
   padding: 2.4rem;
